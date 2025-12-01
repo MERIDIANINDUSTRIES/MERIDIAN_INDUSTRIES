@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meridian Industries | Australian B2B Prefabricated Solutions</title>
+    <style>
+        :root {
+            --primary: #0a2e5a;
+            --secondary: #c9a434;
+            --light: #f5f7fa;
+            --dark: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 46, 90, 0.8), rgba(10, 46, 90, 0.7)), url('https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #d4b55f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-color: #e2e8f0;
+            background-image: url('https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-content {
+            padding: 20px;
+        }
+        
+        .category-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .product-list {
+            list-style: none;
+        }
+        
+        .product-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-desc {
+            font-size: 0.9rem;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: #edf2f7;
+            padding: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                padding: 10px 20px;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Meridian <span>Industries</span></h1>
+            </div>
+            <div class="mobile-toggle">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Precision Prefabrication for Australian Businesses</h2>
+            <p>Combining international design excellence with Chinese manufacturing capacity to deliver high-quality prefabricated solutions for the Australian B2B market</p>
+            <a href="#contact" class="cta-button">Request a Quote</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Product Portfolio</h2>
+            </div>
+            <div class="category-grid">
+                <!-- Prefabricated Buildings -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Prefabricated Buildings</h3>
+                        <ul class="product-list">
+                            <li>
+                                1D Column & Beam (Steel/Mass Timber)
+                                <span class="product-desc">Large-span commercial & industrial</span>
+                            </li>
+                            <li>
+                                2D Panelised System (Steel/Light Timber)
+                                <span class="product-desc">Medium-span residential structures</span>
+                            </li>
+                            <li>
+                                3D Modular System (Steel/Light Timber)
+                                <span class="product-desc">Small-span permanent/temporary buildings</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Prefabricated Components -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Prefabricated Components</h3>
+                        <ul class="product-list">
+                            <li>Trusses/Rafters</li>
+                            <li>Frames</li>
+                            <li>Windows & Doors</li>
+                            <li>Bathroom Pods</li>
+                            <li>Kitchen Modules</li>
+                            <li>Stairs & Rails</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Climate Control -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Climate Control</h3>
+                        <ul class="product-list">
+                            <li>Air Conditioning (Split & Ducted)</li>
+                            <li>Ceiling Fans</li>
+                            <li>Dehumidifiers</li>
+                            <li>Humidifiers <span class="product-desc">(Optional)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Energy Systems -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Energy & Sustainability</h3>
+                        <ul class="product-list">
+                            <li>Solar Power Systems <span class="product-desc">(Grid-tied/off-grid)</span></li>
+                            <li>Smart Home Systems</li>
+                            <li>Rainwater Harvesting</li>
+                            <li>Composting Toilets</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Kitchen Products -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Kitchen Solutions</h3>
+                        <ul class="product-list">
+                            <li>Cooktops <span class="product-desc">(Gas/Induction/Electric)</span></li>
+                            <li>Ovens <span class="product-desc">(Conventional & Convection)</span></li>
+                            <li>Dishwashers <span class="product-desc">(Compact/Full-size)</span></li>
+                            <li>Coffee Machines <span class="product-desc">(Premium option)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Outdoor Equipment -->
+                <div class="category-card">
+                    <div class="category-img"></div>
+                    <div class="category-content">
+                        <h3>Outdoor & Site Support</h3>
+                        <ul class="product-list">
+                            <li>Modular Storage Systems</li>
+                            <li>Professional Work Lights</li>
+                            <li>Curated Tool Kits</li>
+                            <li>Diesel Generators <span class="product-desc">(10-50kVA)</span></li>
+                            <li>High-Pressure Cleaners</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Meridian</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✈️</div>
+                    <h3>Global Design Expertise</h3>
+                    <p>International design team ensuring cutting-edge solutions that meet Australian standards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏭</div>
+                    <h3>Chinese Manufacturing Excellence</h3>
+                    <p>Access to high-volume, cost-effective production without compromising quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🇦🇺</div>
+                    <h3>Australia-Focused Solutions</h3>
+                    <p>Products specifically engineered for Australian climate and regulatory requirements</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>End-to-End Service</h3>
+                    <p>From design consultation to installation support, we manage the entire process</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get in Touch</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Let's Discuss Your Project</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>Sydney HQ: 123 Innovation Drive, Sydney NSW 2000</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>+61 2 9000 0000</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>✉️</span>
+                            <span>info@meridianindustries.com.au</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>🕒</span>
+                            <span>Monday-Friday: 8:30 AM - 5:30 PM AEST</span>
+                        </div>
+                    </div>
+                    <h3>Visit Our Manufacturing Facility</h3>
+                    <p>Guangdong Province, China<br>
+                    Quality-controlled production facility serving Australian clients since 2010</p>
+                </div>
+                <div class="contact-form">
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name*" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email Address*" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="company" placeholder="Company Name*" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="productInterest">
+                                <option value="">Select Product Category</option>
+                                <option value="buildings">Prefabricated Buildings</option>
+                                <option value="components">Prefabricated Components</option>
+                                <option value="climate">Climate Control</option>
+                                <option value="lighting">Lighting Systems</option>
+                                <option value="bath">Bath & Laundry</option>
+                                <option value="kitchen">Kitchen Solutions</option>
+                                <option value="energy">Energy Systems</option>
+                                <option value="outdoor">Outdoor Equipment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Project Details & Requirements*"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Meridian Industries</h4>
+                    <p>Delivering premium prefabricated building solutions to the Australian market through international design excellence and Chinese manufacturing capacity.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Product Categories</h4>
+                    <ul>
+                        <li><a href="#">Prefabricated Buildings</a></li>
+                        <li><a href="#">Building Components</a></li>
+                        <li><a href="#">Climate Control</a></li>
+                        <li><a href="#">Energy Systems</a></li>
+                        <li><a href="#">Kitchen & Bath</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📞 +61 2 9000 0000</li>
+                        <li>✉️ info@meridianindustries.com.au</li>
+                        <li>📍 Sydney HQ: 123 Innovation Drive, Sydney NSW 2000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Meridian Industries. All rights reserved. Australian B2B Prefabricated Solutions Specialist.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navMenu = document.querySelector('nav ul');
+            
+            mobileToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Form Submission Handling
+            const inquiryForm = document.getElementById('inquiryForm');
+            inquiryForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // In a real implementation, this would send data to a server
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                
+                alert(`Thank you ${name}! Your inquiry has been received. 
+                We'll contact you at ${email} within 1 business day.`);
+                
+                inquiryForm.reset();
+            });
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('show');
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if(window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
